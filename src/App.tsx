@@ -414,10 +414,8 @@ function Section(props: SectionProps) {
 
 const recentMovies = movies.filter((movie) => movie.releaseYear > 2010);
 
-// slice() robi kopię tablicy, żeby sort nie zmienił oryginału
 const booksNewestFirst = books.slice().sort((a, b) => b.releaseYear - a.releaseYear);
 
-// album z największą liczbą utworów
 let albumWithMostTracks = albums[0];
 for (let i = 1; i < albums.length; i++) {
   if (albums[i].tracks.length > albumWithMostTracks.tracks.length) {
@@ -441,7 +439,6 @@ function App() {
     movie.title.toLowerCase().includes(movieSearch.toLowerCase())
   );
 
-  // elementy z filmami albo komunikat, gdy nic nie znaleziono
   let moviesContent;
   if (filteredMovies.length === 0) {
     moviesContent = (
