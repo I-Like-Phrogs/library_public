@@ -64,12 +64,29 @@ function GuestItem(props: GuestProps) {
   )
 }
 
+interface GuestData {
+  
+}
 
+interface FormProps {
+  submitter: () => void;
+  dataseter: () => void;
+}
 
-function GuestForm() {
+function GuestForm(props: FormProps) {
+
+  const [id, setId] = useState();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [mail, setMail] = useState("");
+  const [ticket, setTicket] = useState("");
+
+  function handleNameChange(value: string) {
+    setName(value);
+  }
 
   return(
-    <form>
+    <form onSubmit={props.submitter}>
 
       <div className="mb-3">
         <label className="form-label">
@@ -80,6 +97,7 @@ function GuestForm() {
         className="form-control is-invalid"
         placeholder="Jan Kowalski"
         id="name"
+        onChange={}
         />
         <div className="invalid-feedback">
           Podaj poprawne imię i nazwisko.
@@ -179,9 +197,8 @@ function App() {
       ticketType: "",
     },
   ]);
-
   function handleSubmit() {
-
+    
   }
 
   return (
@@ -254,7 +271,7 @@ function App() {
                 Dodaj uczestnika
               </h2>
 
-              <GuestForm/>
+              <GuestForm submitter={handleSubmit} dataseter={setFormData}/>
 
             </section>
           </div>
